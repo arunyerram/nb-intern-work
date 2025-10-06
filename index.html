@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Release Dashboard</title>
+</head>
+<body>
+  <h1>Release Dashboard</h1>
+  {% for repo, releases in data.items() %}
+    <h2>{{ repo }}</h2>
+    <ul>
+    {% for rel in releases %}
+      <li>
+        <strong>{{ rel.tag }}</strong> — released at {{ rel.published_at }}<br/>
+        {{ rel.body }}<br/>
+        <em>Merged PRs:</em>
+        <ul>
+        {% for pr in rel.merged_prs %}
+          <li>#{{ pr.number }} — {{ pr.title }}</li>
+        {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+    </ul>
+  {% endfor %}
+</body>
+</html>
